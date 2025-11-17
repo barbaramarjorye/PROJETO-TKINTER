@@ -2,11 +2,11 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 import sqlite3
 
-# BANCO DE DADOS
+
 con = sqlite3.connect("biblioteca.db")
 cur = con.cursor()
 
-# Criação das tabelas
+s
 cur.execute("""
 CREATE TABLE IF NOT EXISTS autores (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -24,10 +24,10 @@ CREATE TABLE IF NOT EXISTS livros (
 """)
 con.commit()
 
-# VARIÁVEL GLOBAL PARA EDIÇÃO DE LIVROS
+
 registro_atual_id = None
 
-# CRUD LIVROS
+
 def atualizar_tabela(termo=""):
     tabela.delete(*tabela.get_children())
     cur.execute("""
@@ -110,7 +110,7 @@ def atualizar_botoes():
     btn_editar.config(state=tk.NORMAL if tem_sel else tk.DISABLED)
     btn_excluir.config(state=tk.NORMAL if tem_sel else tk.DISABLED)
 
-# AJUDA
+
 def abrir_sobre():
     messagebox.showinfo(
         "Sobre o Sistema",
@@ -118,13 +118,13 @@ def abrir_sobre():
         "Cadastro de Livros e Autores\n"
         "Desenvolvido pelo Grupo:\n"
         " - BÁRBARA responsável pela parte do código\n"
-        " - LARISSA responsável pela apresentação\n"
-        " - CLARA ajudou na parte do código\n"
-        " - JARDEL ajudou na correção e andamento do projeto\n"
+        " - LARISSA ajudou na parte do código\n"
+        " - CLARA ajudou na correção e andamento do projeto\n"
+        " - JARDEL responsável pela apresentação\n"
         "Nessa aplicação, é possível acrescentar livros, excluir, editar e pesquisar. Também é possível verificar pelo autor no módulo autores, quais livros foram escritos por ele"
     )
 
-#  MÓDULO TÍTULOS
+
 def abrir_tela_titulos():
     tela = tk.Toplevel()
     tela.title("Módulo de Títulos")
@@ -152,24 +152,24 @@ def abrir_tela_titulos():
     ent_pesquisa.bind("<KeyRelease>", lambda e: carregar_titulos(ent_pesquisa.get().strip()))
     carregar_titulos()
 
-# MÓDULO AUTORES COM PESQUISA (SEM ADICIONAR/EXCLUIR)
+
 def abrir_tela_autores():
     tela = tk.Toplevel()
     tela.title("Módulo de Autores")
     tela.geometry("400x400")
 
-    # Campo de pesquisa
+   
     frm_pesquisa = tk.Frame(tela)
     frm_pesquisa.pack(pady=5)
     tk.Label(frm_pesquisa, text="Pesquisar Autor:").pack(side="left", padx=5)
     ent_pesquisa = tk.Entry(frm_pesquisa, width=25)
     ent_pesquisa.pack(side="left", padx=5)
 
-    # Lista de autores
+    
     lista_autores = tk.Listbox(tela, width=50, height=10)
     lista_autores.pack(pady=10, fill="both", expand=True)
 
-    # Lista de livros do autor selecionado
+   
     lbl_obras = tk.Label(tela, text="Obras do autor selecionado:")
     lbl_obras.pack()
     lista_obras = tk.Listbox(tela, width=50, height=8)
@@ -195,15 +195,15 @@ def abrir_tela_autores():
     lista_autores.bind("<<ListboxSelect>>", mostrar_obras)
     ent_pesquisa.bind("<KeyRelease>", lambda e: carregar_autores(ent_pesquisa.get().strip()))
 
-    # Carrega autores inicialmente
+   
     carregar_autores()
 
-# JANELA PRINCIPAL
+
 janela = tk.Tk()
 janela.title("Sistema de Biblioteca")
 janela.geometry("700x500")
 
-# Menu
+
 menu_bar = tk.Menu(janela)
 janela.config(menu=menu_bar)
 
@@ -217,7 +217,7 @@ menu_ajuda = tk.Menu(menu_bar, tearoff=0)
 menu_ajuda.add_command(label="Sobre", command=abrir_sobre)
 menu_bar.add_cascade(label="Ajuda", menu=menu_ajuda)
 
-# Pesquisa livros na janela principal
+
 frm_pesquisa = tk.Frame(janela)
 frm_pesquisa.pack(pady=5)
 tk.Label(frm_pesquisa, text="Pesquisar Livro:").pack(side="left", padx=5)
@@ -225,7 +225,7 @@ ent_pesquisa_principal = tk.Entry(frm_pesquisa, width=30)
 ent_pesquisa_principal.pack(side="left", padx=5)
 ent_pesquisa_principal.bind("<KeyRelease>", lambda e: atualizar_tabela(ent_pesquisa_principal.get().strip()))
 
-# Formulário de livros
+
 frm = tk.Frame(janela)
 frm.pack(pady=10)
 
@@ -239,7 +239,7 @@ ent_autor = tk.Entry(frm, width=40)
 ent_autor.grid(row=1, column=1)
 ent_autor.bind("<KeyRelease>", lambda e: atualizar_botoes())
 
-# Botões
+
 frm_btns = tk.Frame(janela)
 frm_btns.pack(pady=5)
 
@@ -255,7 +255,7 @@ btn_editar.pack(side="left", padx=5)
 btn_excluir.pack(side="left", padx=5)
 btn_fechar.pack(side="left", padx=5)
 
-# Tabela de livros
+
 tabela = ttk.Treeview(janela, columns=("id", "titulo", "autor"), show="headings", height=12)
 tabela.heading("id", text="ID")
 tabela.heading("titulo", text="Título")
@@ -265,7 +265,7 @@ tabela.column("titulo", width=300, anchor="w")
 tabela.column("autor", width=200, anchor="w")
 tabela.pack(fill="both", expand=True, pady=10)
 
-# Mostrar autor ao clicar duas vezes
+
 def mostrar_autor(event=None):
     sel = tabela.selection()
     if not sel:
@@ -276,7 +276,7 @@ def mostrar_autor(event=None):
 tabela.bind("<<TreeviewSelect>>", lambda e: atualizar_botoes())
 tabela.bind("<Double-1>", mostrar_autor)
 
-# Inicializa
+
 atualizar_tabela()
 novo()
 
