@@ -6,7 +6,7 @@ import sqlite3
 con = sqlite3.connect("biblioteca.db")
 cur = con.cursor()
 
-s
+
 cur.execute("""
 CREATE TABLE IF NOT EXISTS autores (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -69,7 +69,7 @@ def salvar():
         messagebox.showwarning("Erro", "Preencha TÍTULO e AUTOR.")
         return
 
-    # Verifica se autor existe
+    
     cur.execute("SELECT id FROM autores WHERE nome = ?", (autor,))
     row = cur.fetchone()
     if row:
@@ -158,7 +158,7 @@ def abrir_tela_autores():
     tela.title("Módulo de Autores")
     tela.geometry("400x400")
 
-   
+    
     frm_pesquisa = tk.Frame(tela)
     frm_pesquisa.pack(pady=5)
     tk.Label(frm_pesquisa, text="Pesquisar Autor:").pack(side="left", padx=5)
@@ -169,7 +169,7 @@ def abrir_tela_autores():
     lista_autores = tk.Listbox(tela, width=50, height=10)
     lista_autores.pack(pady=10, fill="both", expand=True)
 
-   
+    
     lbl_obras = tk.Label(tela, text="Obras do autor selecionado:")
     lbl_obras.pack()
     lista_obras = tk.Listbox(tela, width=50, height=8)
@@ -180,7 +180,7 @@ def abrir_tela_autores():
         cur.execute("SELECT id, nome FROM autores WHERE nome LIKE ? ORDER BY nome", ('%' + termo + '%',))
         for row in cur.fetchall():
             lista_autores.insert(tk.END, f"{row[0]} - {row[1]}")
-        lista_obras.delete(0, tk.END)  # limpa lista de obras ao filtrar
+        lista_obras.delete(0, tk.END)  
 
     def mostrar_obras(event):
         lista_obras.delete(0, tk.END)
@@ -195,7 +195,7 @@ def abrir_tela_autores():
     lista_autores.bind("<<ListboxSelect>>", mostrar_obras)
     ent_pesquisa.bind("<KeyRelease>", lambda e: carregar_autores(ent_pesquisa.get().strip()))
 
-   
+    
     carregar_autores()
 
 
